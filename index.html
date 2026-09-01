@@ -318,6 +318,22 @@ a.solid{display:inline-block;text-align:center}
 .shot.lf.none{display:flex;align-items:center;justify-content:center;border-bottom:1px solid #1D1D1D}
 .shot.lf.none span{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#4E4E4E}
 
+/* On a phone the nav was taking a third of the screen before you saw anything.
+   Same items, tighter, and the dropdown opens on tap rather than hover. */
+@media (max-width:760px){
+  .nav-in{gap:10px;padding:10px 18px 12px}
+  .brand img{height:22px} .brand span{font-size:21px}
+  .menu{gap:14px;order:3;width:100%}
+  .menu button{font-size:13.5px;padding:2px 0}
+  .nav-right{gap:14px}
+  .ownerlogin{font-size:13.5px}
+  .book{padding:9px 18px;font-size:13.5px}
+  .drop{position:static;opacity:1;visibility:visible;transform:none;display:none;
+        box-shadow:none;margin:8px 0 0;width:100%}
+  .hasdrop.open .drop{display:block}
+  .wrap{padding:0 20px}
+}
+
 </style>
 </head>
 <body>
@@ -1006,6 +1022,14 @@ a.solid{display:inline-block;text-align:center}
     });
   }
   icons();
+
+  // hasdrop-tap: hover does not exist on a phone, so the caret toggles it there
+  const hd = document.querySelector('.hasdrop');
+  hd.querySelector('button').addEventListener('click', e => {
+    if (window.matchMedia('(max-width:760px)').matches) { e.stopPropagation(); hd.classList.toggle('open'); }
+  });
+  document.querySelectorAll('.drop a').forEach(a =>
+    a.addEventListener('click', () => hd.classList.remove('open')));
 
   const views = ['home','stays','local','about','pm'];
   function go(v){
